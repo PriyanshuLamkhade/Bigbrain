@@ -12,6 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+require("dotenv/config");
 const express_1 = __importDefault(require("express"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const zod_1 = require("./zod");
@@ -21,8 +22,8 @@ const mongoose_1 = __importDefault(require("mongoose"));
 const middleware_1 = require("./middleware");
 const config_1 = require("./config");
 const utils_1 = require("./utils");
-const youtube_transcript_1 = require("youtube-transcript");
-mongoose_1.default.connect("mongodb+srv://priyanshu:1234@cluster0.v55z2nf.mongodb.net/Second-Brain");
+const MONGODB_URL = process.env.MONGODB_URL || "mongodb://localhost:27017/Second-Brain";
+mongoose_1.default.connect(MONGODB_URL);
 const cors_1 = __importDefault(require("cors"));
 const app = (0, express_1.default)();
 app.use(express_1.default.json());
@@ -95,16 +96,21 @@ app.post("/api/v1/content", middleware_1.authMiddleWare, function (req, res) {
                 tags: [],
                 userId: userId
             });
-            if (types === 'youtube') {
-                const response = yield fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(links)}&format=json`);
-                const data = yield response.json();
-                const transcript = yield youtube_transcript_1.YoutubeTranscript.fetchTranscript(`${links}`, { lang: "en" });
-                const transcriptText = transcript
-                    .map((item) => item.text)
-                    .join(" ");
-                console.log("Transcript: ", transcriptText);
-                console.log("Data: ", data);
-            }
+            // if (types === 'youtube') {
+            //     const response = await fetch(
+            //         `https://www.youtube.com/oembed?url=${encodeURIComponent(links)}&format=json`
+            //     );
+            //     const data = await response.json();
+            //     const transcript = await YoutubeTranscript.fetchTranscript(
+            //         `${links}`,
+            //         { lang: "en" }
+            //     );
+            //     const transcriptText = transcript
+            //         .map((item) => item.text)
+            //         .join(" ");
+            //     console.log("Transcript: ", transcriptText)
+            //     console.log("Data: ", data);
+            // }
             res.status(201).json({ message: "Content Is Added" });
         }
         catch (e) {

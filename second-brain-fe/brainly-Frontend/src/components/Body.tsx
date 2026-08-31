@@ -20,10 +20,11 @@ export const Body = (props: any) => {
             <CreateContentModal open={modalOpen} onClose={() => setModalOpen(false)} />
 
             <div className="flex-shrink-0 flex justify-between items-center px-10 py-8 bg-white/60 dark:bg-dark-card/60 backdrop-blur-xl border-b border-slate-200 dark:border-dark-border shadow-sm z-10 sticky top-0 w-full">
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 ">
                     <h1 className="text-4xl font-extrabold text-slate-900 dark:text-white capitalize tracking-tight">
                         {props.typeContent === 'all' ? 'All Notes' : props.typeContent}
                     </h1>
+                    <h4 className="font-sm text-gray-500">(Bookmark the uploads to search with AI)</h4>
                 </div>
                 <div className="flex gap-4 items-center">
                     <div className="md:hidden">

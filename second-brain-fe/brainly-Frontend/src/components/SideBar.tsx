@@ -1,3 +1,4 @@
+import { Bot } from "lucide-react"
 import { BrainIcon } from "../Icons/BrainIcon"
 import { DocumentIcon } from "../Icons/DocumentIcon"
 import { LinkIcon } from "../Icons/LinkIcon"
@@ -47,6 +48,7 @@ export const SideBar = (props: any) => {
                 <SideItem active={props.typeContent === 'youtube'} icon={<YoutubeIcon size="md" />} text="YouTube" onClick={() => props.setTypeContent("youtube")} />
                 <SideItem active={props.typeContent === 'reddit'} icon={<DocumentIcon size="md" />} text="Reddit" onClick={() => props.setTypeContent("reddit")} />
                 <SideItem active={props.typeContent === 'other'} icon={<LinkIcon size="md" />} text="Other Links" onClick={() => props.setTypeContent("other")} />
+                <SideItem active={props.typeContent === 'aisearch'} icon={<Bot size={20} />} text="AI Search" onClick={() => props.setTypeContent("aisearch")} />
             </div>
 
             <div className="px-6 flex flex-col gap-4 mt-auto pt-6 border-t border-slate-200 dark:border-dark-border">

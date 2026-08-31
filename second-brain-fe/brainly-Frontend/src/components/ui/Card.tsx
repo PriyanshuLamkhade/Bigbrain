@@ -5,6 +5,7 @@ import { XIcon } from "../../Icons/XIcon"
 import { YoutubeIcon } from "../../Icons/YoutubeIcon"
 import { BACKEND_URL } from '../../config'
 import axios from 'axios'
+import { Bookmark } from 'lucide-react'
 
 interface cardProps {
   type: 'youtube' | 'tweet' | 'reddit' | 'other',
@@ -51,6 +52,9 @@ export const Card = (props: cardProps) => {
             {props.title}
           </div>
           <div className="flex gap-2 items-center">
+            <Bookmark className={`cursor-pointer`} color='gray' onClick={()=>{
+              
+            }}/>
             <a href={props.link} target="_blank">
               <div className="text-gray-500 dark:text-gray-400">
                 <ShareIcon size="md" />

@@ -26,7 +26,7 @@ export const Signup = () => {
     const navigate = useNavigate()
     
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-dark-bg transition-colors duration-300 flex flex-col items-center">
+        <div className="min-h-screen bg-slate-50 dark:bg-dark-bg transition-colors duration-300 flex flex-col items-center w-full">
             <div className="w-full p-6 flex justify-between items-center max-w-7xl">
                 <div 
                     onClick={() => navigate('/')} 

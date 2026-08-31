@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express'
 import jwt from "jsonwebtoken"
 import { requiredBody } from './zod';
@@ -8,7 +9,8 @@ import { authMiddleWare } from './middleware';
 import { JWT_SECRETE } from './config';
 import { random } from './utils';
 import { YoutubeTranscript } from "youtube-transcript";
-mongoose.connect("mongodb+srv://priyanshu:1234@cluster0.v55z2nf.mongodb.net/Second-Brain")
+const MONGODB_URL = process.env.MONGODB_URL || "mongodb://localhost:27017/Second-Brain" 
+mongoose.connect(MONGODB_URL)
 import cors from 'cors'
 const app = express();
 app.use(express.json());
@@ -88,23 +90,23 @@ app.post("/api/v1/content", authMiddleWare, async function (req, res) {
             tags: [],
             userId: userId
         })
-        if (types === 'youtube') {
+        // if (types === 'youtube') {
 
 
-            const response = await fetch(
-                `https://www.youtube.com/oembed?url=${encodeURIComponent(links)}&format=json`
-            );
-            const data = await response.json();
-            const transcript = await YoutubeTranscript.fetchTranscript(
-                `${links}`,
-                { lang: "en" }
-            );
-            const transcriptText = transcript
-                .map((item) => item.text)
-                .join(" ");
-            console.log("Transcript: ", transcriptText)
-            console.log("Data: ", data);
-        }
+        //     const response = await fetch(
+        //         `https://www.youtube.com/oembed?url=${encodeURIComponent(links)}&format=json`
+        //     );
+        //     const data = await response.json();
+        //     const transcript = await YoutubeTranscript.fetchTranscript(
+        //         `${links}`,
+        //         { lang: "en" }
+        //     );
+        //     const transcriptText = transcript
+        //         .map((item) => item.text)
+        //         .join(" ");
+        //     console.log("Transcript: ", transcriptText)
+        //     console.log("Data: ", data);
+        // }
         res.status(201).json({ message: "Content Is Added" })
     } catch (e: any) {
         res.status(500).json({ message: "Error adding content", error: e.message });
